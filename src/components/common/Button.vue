@@ -203,9 +203,26 @@ const props = defineProps({
         background-color: #fff;
         border-color: #fff;
       } @else if $sns == 'gipt' {
+        isolation: isolate;
         color: #fff;
+        background-color: #fff;
         background-image: linear-gradient(90deg, $color);
         border-color: #fff;
+
+        &::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          background-color: #fff;
+          opacity: 0;
+          transition: opacity $duration;
+        }
+
+        :deep(.button-text-image-default),
+        :deep(.button-text-image-hover) {
+          transition: opacity $duration;
+        }
       } @else {
         background-color: $color;
         border-color: $color;
@@ -239,10 +256,11 @@ const props = defineProps({
             }
           } @else if $sns == 'gipt' {
             color: initial;
-            background-color: #fff !important;
-            background-image: none;
             border-color: transparent;
-            border-image: linear-gradient(90deg, $color) 1;
+
+            &::before {
+              opacity: 1;
+            }
           } @else {
             color: $color;
           }
@@ -263,7 +281,6 @@ const props = defineProps({
             }
           }
         }
-      } @else if $sns == 'gipt' {
       } @else if $sns == 'skeb' {
         :deep() {
           padding-left: 50px;
