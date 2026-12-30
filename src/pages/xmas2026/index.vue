@@ -1447,7 +1447,7 @@ function navigateSong(position: SongPosition | undefined, origin?: GiftOrigin) {
     }
 
     &-header {
-      --button-height: 4.8rem;
+      --button-height: 6rem;
 
       display: grid;
       grid-template: var(--button-height) / var(--button-height);
