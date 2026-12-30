@@ -1,6 +1,8 @@
 <template>
   <div class="xmas-player">
-    <span v-if="!loaded" role="status">動画を読み込み中…</span>
+    <span v-if="!loaded" role="status" aria-label="動画を読み込み中">
+      <FontAwesome icon="spinner" spin aria-hidden="true" />
+    </span>
     <iframe
       :class="{ 'is-loaded': loaded }"
       :src="`https://www.youtube.com/embed/${encodeURIComponent(videoId)}?playsinline=1`"
@@ -34,6 +36,13 @@ const loaded = ref(false)
   justify-self: center;
   width: min(100%, max(200px, 40.5dvh));
   aspect-ratio: 9 / 16;
+  background-color: #360c16;
+
+  span {
+    font-size: 3.2rem;
+    line-height: 1;
+    color: var(--cream);
+  }
 
   iframe {
     position: absolute;
