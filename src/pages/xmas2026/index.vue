@@ -12,10 +12,10 @@
           ref="details"
           class="xmas-details"
         >
-          <div class="xmas-details-header">
+          <p class="xmas-details-header">
             <button
               ref="closeButton"
-              class="xmas-action xmas-details-close"
+              class="xmas-action"
               type="button"
               lang="en"
               @click="closeDetails"
@@ -23,7 +23,7 @@
               <MaterialSymbol icon="close" />
               Close
             </button>
-          </div>
+          </p>
 
           <div ref="detailBody" class="xmas-details-body" tabindex="0">
             <Transition
@@ -59,27 +59,31 @@
           </div>
 
           <div class="xmas-song-navigation" :class="songSlide">
-            <button
-              v-for="(target, index) in [previousSong, nextSong]"
-              :key="index"
-              class="xmas-action"
-              type="button"
-              :disabled="!target"
-              @click="navigateSong(target)"
-            >
-              <Transition name="nav-fill">
-                <span
-                  :key="selectedSlot?.key"
-                  class="xmas-song-fill"
-                  :class="target && days[target.dayNumber - 1].gift.color"
-                  aria-hidden="true"
+            <nav aria-label="曲の移動">
+              <button
+                v-for="(target, index) in [previousSong, nextSong]"
+                :key="index"
+                class="xmas-action"
+                type="button"
+                :disabled="!target"
+                @click="navigateSong(target)"
+              >
+                <Transition name="nav-fill">
+                  <span
+                    :key="selectedSlot?.key"
+                    class="xmas-song-fill"
+                    :class="target && days[target.dayNumber - 1].gift.color"
+                    aria-hidden="true"
+                  />
+                </Transition>
+                <MaterialSymbol
+                  :icon="index === 0 ? 'arrow_back' : 'arrow_forward'"
                 />
-              </Transition>
-              <MaterialSymbol
-                :icon="index === 0 ? 'arrow_back' : 'arrow_forward'"
-              />
-              {{ index === 0 ? '前の曲' : '次の曲' }}
-            </button>
+                <span class="xmas-action-label">{{
+                  index === 0 ? '前の曲' : '次の曲'
+                }}</span>
+              </button>
+            </nav>
           </div>
         </div>
       </Transition>
@@ -94,38 +98,44 @@
               </h1>
             </header>
             <div class="xmas-hero-actions">
-              <button
-                class="xmas-action"
-                type="button"
-                :disabled="!hasReleasedSongs || closingBoxes"
-                :aria-busy="closingBoxes"
-                @click="toggleReleasedDays"
-              >
-                <MaterialSymbol
-                  class="xmas-gift-icon"
-                  icon="featured_seasonal_and_gifts"
-                />
-                <span v-if="hasOpenedSongs">もう一回<wbr />閉じる？</span>
-                <span v-else>まとめて<wbr />開けちゃう！</span>
-              </button>
-              <a
-                class="xmas-action"
-                href="https://www.youtube.com/playlist?list=PLaPcc3SU41_0"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <MaterialSymbol icon="queue_music" />
-                再生リストを見る
-              </a>
+              <p>
+                <button
+                  class="xmas-action"
+                  type="button"
+                  :disabled="!hasReleasedSongs || closingBoxes"
+                  :aria-busy="closingBoxes"
+                  @click="toggleReleasedDays"
+                >
+                  <MaterialSymbol
+                    class="xmas-gift-icon"
+                    icon="featured_seasonal_and_gifts"
+                  />
+                  <span class="xmas-action-label"
+                    ><span v-if="hasOpenedSongs">もう一回<wbr />閉じる？</span>
+                    <span v-else>まとめて<wbr />開けちゃう！</span></span
+                  >
+                </button>
+              </p>
+              <p>
+                <a
+                  class="xmas-action"
+                  href="https://www.youtube.com/playlist?list=PLaPcc3SU41_0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MaterialSymbol icon="queue_music" />
+                  <span class="xmas-action-label">再生リストを見る</span></a
+                >
+              </p>
             </div>
-            <div class="xmas-hero-character">
+            <figure class="xmas-hero-character">
               <img
                 src="~/assets/images/xmas2026/kaya_xmas2026.png"
                 alt="サンタ衣装の千城かや"
                 width="1020"
                 height="1813"
               />
-            </div>
+            </figure>
           </div>
 
           <div
@@ -236,7 +246,7 @@
 
         <div ref="footer" class="xmas-footer">
           <footer>
-            <NuxtLink to="/">千城かや Webサイト</NuxtLink>
+            <p><NuxtLink to="/">千城かや Webサイト</NuxtLink></p>
             <small>© Chishiro Kaya 2026</small>
           </footer>
         </div>
@@ -675,11 +685,14 @@ function navigateSong(position: SongPosition | undefined, origin?: GiftOrigin) {
     position: relative;
     display: grid;
     place-items: center;
-    min-height: var(--button-height);
-    padding: 0 0.6rem 0 var(--button-height);
+    padding: 0;
     color: var(--ink);
     background-color: var(--cream);
     border: var(--button-border) solid;
+
+    &-label {
+      padding-inline: var(--button-height) 1.2rem;
+    }
 
     .material-symbol {
       position: absolute;
@@ -812,8 +825,12 @@ function navigateSong(position: SongPosition | undefined, origin?: GiftOrigin) {
         word-break: keep-all;
       }
 
+      p {
+        display: grid;
+        min-height: var(--button-height);
+      }
+
       .xmas-action {
-        padding-right: 1.2rem;
         font: inherit;
         text-decoration: none;
         border-radius: calc(var(--button-height) / 2);
@@ -1087,8 +1104,13 @@ function navigateSong(position: SongPosition | undefined, origin?: GiftOrigin) {
     &-tile {
       --corner: 12%;
 
-      position: relative;
+      display: grid;
       aspect-ratio: 1;
+
+      &::before,
+      > button {
+        grid-area: 1 / 1;
+      }
     }
 
     &-day {
@@ -1146,11 +1168,9 @@ function navigateSong(position: SongPosition | undefined, origin?: GiftOrigin) {
     }
 
     &-card {
-      position: absolute;
-      inset: 0;
+      position: relative;
       display: grid;
       place-items: center;
-      width: 100%;
       padding: 0;
       overflow: hidden;
       color: var(--ink);
@@ -1427,20 +1447,20 @@ function navigateSong(position: SongPosition | undefined, origin?: GiftOrigin) {
     }
 
     &-header {
-      display: flex;
-      justify-content: flex-end;
-      padding: clamp(0.15rem, 1dvh, 0.8rem) var(--detail-padding-inline);
-    }
-
-    &-close {
       --button-height: 4.8rem;
-      --button-border: 0px;
 
-      align-content: center;
-      width: var(--button-height);
+      display: grid;
+      grid-template: var(--button-height) / var(--button-height);
+      justify-content: end;
       padding: 0;
-      font-size: 1.2rem;
-      line-height: 1.2;
+
+      button {
+        --button-border: 0px;
+
+        align-content: center;
+        font-size: 1.2rem;
+        line-height: 1.2;
+      }
 
       .material-symbol {
         position: static;
@@ -1474,25 +1494,30 @@ function navigateSong(position: SongPosition | undefined, origin?: GiftOrigin) {
     }
 
     &-navigation {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      --button-height: min(6rem, 25dvh);
+
+      nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        min-height: var(--button-height);
+      }
 
       &.song-previous {
         --wipe-end: left;
       }
 
       button {
-        --button-height: min(6rem, 25dvh);
         --button-border: 0px;
 
-        padding-right: 1.2rem;
         font-size: clamp(1.6rem, 3vw, 1.8rem);
         line-height: 1.25;
         isolation: isolate;
         outline-offset: -3px;
 
         &:last-child {
-          padding-inline: 1.2rem var(--button-height);
+          .xmas-action-label {
+            padding-inline: 1.2rem var(--button-height);
+          }
 
           .material-symbol {
             right: 0;
