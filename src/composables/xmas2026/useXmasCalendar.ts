@@ -33,8 +33,8 @@ const giftStyles = [
 const openedSongsStorageKey = 'xmas2026:opened-songs'
 
 type ReleasedDays = () => XmasDay[] | null | undefined
-type Point = { x: string; y: string }
-type Opening = Point & { delay: number; burst: boolean }
+export type GiftOrigin = { x: string; y: string }
+type Opening = GiftOrigin & { delay: number; burst: boolean }
 
 function useCalendarDays(
   releasedDays: ReleasedDays,
@@ -230,7 +230,7 @@ export function useXmasCalendar(
     day: CalendarDay,
     slots: GiftSlot[],
     motion: boolean,
-    origin?: Point,
+    origin?: GiftOrigin,
     batchDelay?: number,
   ) {
     const ready = slots.filter(
@@ -258,7 +258,7 @@ export function useXmasCalendar(
     return ready.length
   }
 
-  function openDayGifts(day: CalendarDay, slot: GiftSlot, origin?: Point) {
+  function openDayGifts(day: CalendarDay, slot: GiftSlot, origin?: GiftOrigin) {
     openGiftBoxes(
       day,
       day.split ? [slot] : day.slots,

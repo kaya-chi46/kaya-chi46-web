@@ -252,6 +252,7 @@ import {
   boxLabel,
   type CalendarDay,
   type GiftSlot,
+  type GiftOrigin,
 } from '~/composables/xmas2026/useXmasCalendar'
 import {
   cancelAnimations,
@@ -382,14 +383,13 @@ async function openDay(day: CalendarDay, slot: GiftSlot, event: MouseEvent) {
           y: `${((event.clientY - box.top) / box.height) * 100}%`,
         }
       : undefined
-  openDayGifts(day, slot, origin)
-
   const position = { dayNumber: day.number, songIndex: slot.index }
   if (selection.value) {
-    navigateSong(position)
+    navigateSong(position, origin)
     return
   }
 
+  openDayGifts(day, slot, origin)
   const before = measureCalendar()
   returnTo = {
     button,
@@ -562,7 +562,7 @@ function scrollDetailsToTop() {
   detailBody.value?.scrollTo({ top: 0 })
 }
 
-function navigateSong(position: SongPosition | undefined) {
+function navigateSong(position: SongPosition | undefined, origin?: GiftOrigin) {
   const current = selection.value
   if (!position || !current) {
     return
@@ -572,6 +572,11 @@ function navigateSong(position: SongPosition | undefined) {
     position.dayNumber - current.dayNumber ||
     position.songIndex - current.songIndex
   if (delta) {
+    const day = days.value[position.dayNumber - 1]
+    const slot = day.slots[position.songIndex]
+    if (!slot.opened) {
+      openDayGifts(day, slot, origin)
+    }
     songSlide.value = delta < 0 ? 'song-previous' : 'song-next'
     selection.value = position
   }
