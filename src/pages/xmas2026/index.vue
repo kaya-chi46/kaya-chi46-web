@@ -1085,6 +1085,8 @@ function navigateSong(position: SongPosition | undefined, origin?: GiftOrigin) {
     }
 
     &-tile {
+      --corner: 12%;
+
       position: relative;
       aspect-ratio: 1;
     }
@@ -1129,7 +1131,7 @@ function navigateSong(position: SongPosition | undefined, origin?: GiftOrigin) {
         --band: 20cqh;
         --band-x: 19cqh;
         --band-y: 5cqh;
-        --corner: 31cqh;
+        --corner: 10%;
         --diagonal: 15cqh;
 
         grid-column: span 2;
@@ -1207,7 +1209,7 @@ function navigateSong(position: SongPosition | undefined, origin?: GiftOrigin) {
 
       &.is-shape-ribbon-tr {
         --angle: 45deg;
-        --offset: calc(100% - var(--corner, 24cqh));
+        --offset: calc(100% - var(--corner));
       }
 
       &.is-shape-ribbon-tl,
@@ -1220,14 +1222,14 @@ function navigateSong(position: SongPosition | undefined, origin?: GiftOrigin) {
         }
 
         &::before {
-          top: var(--offset, var(--corner, 24cqh));
-          left: 0;
+          top: var(--offset, var(--corner));
+          left: var(--corner);
           translate: -50% -50%;
         }
 
         &::after {
-          right: 0;
-          bottom: var(--offset, var(--corner, 24cqh));
+          right: var(--corner);
+          bottom: var(--offset, var(--corner));
           translate: 50% 50%;
         }
       }
