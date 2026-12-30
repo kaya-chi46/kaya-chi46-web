@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "NITRO_PRESET=firebase nuxt build",
-    "postbuild": "npm pkg set overrides.rimraf@5.glob=^14.0.9 --prefix .output/server",
+    "postbuild": "npm pkg set overrides.rimraf@5.glob=^14.0.9 overrides.uuid=^11.1.1 --prefix .output/server",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
