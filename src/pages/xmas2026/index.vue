@@ -115,7 +115,7 @@
                 rel="noopener noreferrer"
               >
                 <MaterialSymbol icon="queue_music" />
-                再生リスト
+                再生リストを見る
               </a>
             </div>
             <div class="xmas-hero-character">
