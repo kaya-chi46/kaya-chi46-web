@@ -71,7 +71,11 @@ function useCalendarDays(
       const framed = hasPair && slots.every((slot) => slot.images.length)
       const visibleSlots = split
         ? slots
-        : [slots.find((slot) => slot.song) ?? slots[0]]
+        : [
+            slots.find((slot) => slot.opening) ??
+              slots.find((slot) => slot.song) ??
+              slots[0],
+          ]
       return {
         number,
         label,
@@ -156,6 +160,7 @@ export function useXmasCalendar(
   }
 
   const batchInterval = 80
+  const pairDelay = 150
   const closingBoxes = ref(false)
 
   function toggleReleasedDays(event: MouseEvent) {
@@ -183,8 +188,13 @@ export function useXmasCalendar(
 
     let delay = 0
     for (const day of days.value) {
-      const count = openGiftBoxes(day, day.slots, motion, undefined, delay)
-      delay += count * batchInterval
+      const available = day.slots.filter((slot) => slot.song)
+      available.forEach((slot, index) => {
+        // The second square mounts when the wide box finishes compressing.
+        const wait = index === 0 ? delay : pairDelay
+        openGift(day, slot, motion, wait)
+        delay += index === 0 ? batchInterval : pairDelay + 90
+      })
     }
     saveOpenedSongs()
   }
@@ -226,45 +236,31 @@ export function useXmasCalendar(
     closingBoxes.value = false
   }
 
-  function openGiftBoxes(
+  function openGift(
     day: CalendarDay,
-    slots: GiftSlot[],
+    slot: GiftSlot,
     motion: boolean,
+    delay: number,
     origin?: GiftOrigin,
-    batchDelay?: number,
   ) {
-    const ready = slots.filter(
-      (slot) => slot.song && !openedSongs.has(slot.key),
-    )
-    ready.forEach((slot, index) => {
-      openedSongs.add(slot.key)
-      if (motion) {
-        const x = day.hasPair
-          ? slot.index === 0
-            ? 'calc(25% - var(--calendar-gap) / 4)'
-            : 'calc(75% + var(--calendar-gap) / 4)'
-          : '50%'
-        const point = index === 0 && origin ? origin : { x, y: '50%' }
-        // The second button mounts after the first 90ms compression ends.
-        const delay =
-          batchDelay === undefined
-            ? index * 240
-            : index === 0
-              ? batchDelay
-              : batchInterval - 90
-        openings.set(slot.key, { ...point, delay, burst: false })
-      }
+    if (!slot.song || openedSongs.has(slot.key)) return
+    openedSongs.add(slot.key)
+    if (!motion) return
+
+    const x = day.hasPair
+      ? slot.index === 0
+        ? 'calc(25% - var(--calendar-gap) / 4)'
+        : 'calc(75% + var(--calendar-gap) / 4)'
+      : '50%'
+    openings.set(slot.key, {
+      ...(origin ?? { x, y: '50%' }),
+      delay,
+      burst: false,
     })
-    return ready.length
   }
 
   function openDayGifts(day: CalendarDay, slot: GiftSlot, origin?: GiftOrigin) {
-    openGiftBoxes(
-      day,
-      day.split ? [slot] : day.slots,
-      !prefersReducedMotion(),
-      origin,
-    )
+    openGift(day, slot, !prefersReducedMotion(), 0, origin)
     saveOpenedSongs()
   }
 
