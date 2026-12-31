@@ -25,6 +25,12 @@ jobs:
       - name: Install dependencies
         run: npm ci --legacy-peer-deps
 
+      - name: Configure Google Analytics
+        env:
+          GA_ID: ${{ vars.NUXT_PUBLIC_GA_ID }}
+          LEGACY_ENV: ${{ secrets.ENV }}
+        run: node .github/scripts/analytics.mjs
+
       - name: Build project
         run: npm run build
 

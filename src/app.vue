@@ -34,28 +34,35 @@
 </template>
 
 <script lang="ts" setup>
-const config = useRuntimeConfig()
-const gaId = config.public.gaId
-
 useHead({
   titleTemplate: '%s | 千城かや Webサイト - CHISHIRO KAYA Web site.',
-  script: gaId
-    ? [
-        {
-          src: `//www.googletagmanager.com/gtag/js?id=${gaId}`,
-          async: true,
-        },
-        {
-          children: `
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${gaId}');
-          `,
-        },
-      ]
-    : [],
 })
+
+const gaId = useRuntimeConfig().public.gaId.trim()
+if (
+  import.meta.client &&
+  location.hostname === 'kaya.chi46.com' &&
+  /^G-[A-Z0-9]+$/.test(gaId)
+) {
+  useHead({
+    script: [
+      {
+        key: 'ga-init',
+        textContent: `
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', '${gaId}');
+        `,
+      },
+      {
+        key: 'ga-loader',
+        src: `https://www.googletagmanager.com/gtag/js?id=${gaId}`,
+        async: true,
+      },
+    ],
+  })
+}
 </script>
 
 <style lang="scss">
