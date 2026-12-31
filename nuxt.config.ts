@@ -1,9 +1,10 @@
 import svgLoader from 'vite-svg-loader'
-require('dotenv').config()
+import 'dotenv/config'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   ssr: true,
+  serverDir: './src/server',
   srcDir: './src',
   compatibilityDate: '2026-06-22',
   typescript: {
