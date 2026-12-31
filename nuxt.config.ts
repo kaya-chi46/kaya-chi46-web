@@ -4,6 +4,7 @@ import 'dotenv/config'
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   ssr: true,
+  serverDir: './src/server',
   srcDir: './src',
   dir: {
     public: 'src/public',

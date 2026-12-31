@@ -50,4 +50,6 @@ $ff: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'ヒラギノ角ゴ pro 
 // =====================================
 $device-dark: 'screen and (prefers-color-scheme: dark)';
 $device-s: 'screen and (max-width: #{$tb-min-width})';
-$device-l: 'screen and (min-width: #{$tb-min-width + 1})';
+$device-m: 'screen and (min-width: #{$tb-min-width + 1}) and (max-width: #{$pc-min-width - 1})';
+$device-l: 'screen and (min-width: #{$pc-min-width})';
+$device-landscape: 'screen and (orientation: landscape)';
