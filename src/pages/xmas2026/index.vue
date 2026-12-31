@@ -320,7 +320,12 @@ const detailBody = ref<HTMLElement | null>(null)
 const closeButton = ref<HTMLButtonElement | null>(null)
 const songSlide = ref('song-next')
 let returnTo:
-  | { button: HTMLButtonElement; pageTop: number; calendarTop: number }
+  | {
+      button: HTMLButtonElement
+      pageLeft: number
+      pageTop: number
+      calendarTop: number
+    }
   | undefined
 
 const burstParticles = [
@@ -403,6 +408,7 @@ async function openDay(day: CalendarDay, slot: GiftSlot, event: MouseEvent) {
   const before = measureCalendar()
   returnTo = {
     button,
+    pageLeft: window.scrollX,
     pageTop: window.scrollY,
     calendarTop: calendar.value?.scrollTop ?? 0,
   }
@@ -434,10 +440,11 @@ function hideDetails(element: Element, done: () => void) {
   }
 
   const { transform } = getComputedStyle(element)
+  const scrollLeft = element.closest('.xmas-page')?.scrollLeft ?? 0
   cancelAnimations(element)
   element.inert = true
   element.style.position = 'fixed'
-  element.style.inset = '0 auto 0 0'
+  element.style.inset = `0 auto 0 ${-scrollLeft}px`
   element.style.zIndex = '2'
   const leave = element.animate([{ transform }, hiddenDetails], panelTiming)
   leave.finished.then(done, done)
@@ -559,7 +566,7 @@ async function closeDetails() {
   returnTo = undefined
   await nextTick()
   if (savedPosition) {
-    window.scrollTo(0, savedPosition.pageTop)
+    window.scrollTo(savedPosition.pageLeft, savedPosition.pageTop)
     if (calendar.value) {
       calendar.value.scrollTop = savedPosition.calendarTop
     }
@@ -639,6 +646,7 @@ function navigateSong(position: SongPosition | undefined, origin?: GiftOrigin) {
 
     display: flex;
     flex-direction: column;
+    min-width: $sp-min-width;
     min-height: 100dvh;
     overflow-x: clip;
     color: var(--cream);
@@ -649,9 +657,18 @@ function navigateSong(position: SongPosition | undefined, origin?: GiftOrigin) {
       height: 100dvh;
     }
 
+    @media #{$device-l} {
+      min-width: $pc-min-width;
+    }
+
     &.has-details {
       height: 100dvh;
       overflow: clip;
+
+      @media #{$device-s} {
+        min-width: 0;
+        overflow: auto hidden;
+      }
     }
   }
 
@@ -1325,6 +1342,8 @@ function navigateSong(position: SongPosition | undefined, origin?: GiftOrigin) {
 
       @media #{$device-s} {
         grid-template-columns: 100% 100%;
+        min-width: $sp-min-width;
+        overflow: clip;
       }
 
       @media #{$device-l} {
@@ -1443,7 +1462,7 @@ function navigateSong(position: SongPosition | undefined, origin?: GiftOrigin) {
     &-body {
       min-height: 0;
       overflow: hidden auto;
-      overscroll-behavior: contain;
+      overscroll-behavior-y: contain;
     }
 
     &-header {
