@@ -23,8 +23,10 @@ export default defineNuxtConfig({
       nodeVersion: '22',
     },
   },
-  publicRuntimeConfig: {
-    gaId: process.env.GTM_ID,
+  runtimeConfig: {
+    public: {
+      gaId: process.env.NUXT_PUBLIC_GA_ID || process.env.GTM_ID || '',
+    },
   },
   build: {
     transpile: [
