@@ -1,11 +1,18 @@
 import svgLoader from 'vite-svg-loader'
-require('dotenv').config()
+import 'dotenv/config'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   ssr: true,
   srcDir: './src',
+  dir: {
+    public: 'src/public',
+  },
   compatibilityDate: '2026-06-22',
+  experimental: {
+    // Firebase reinstalls server dependencies, replacing Nuxt's generated Vue entry points.
+    externalVue: false,
+  },
   typescript: {
     strict: true,
   },
@@ -16,8 +23,10 @@ export default defineNuxtConfig({
       nodeVersion: '22',
     },
   },
-  publicRuntimeConfig: {
-    gaId: process.env.GTM_ID,
+  runtimeConfig: {
+    public: {
+      gaId: process.env.NUXT_PUBLIC_GA_ID || process.env.GTM_ID || '',
+    },
   },
   build: {
     transpile: [
