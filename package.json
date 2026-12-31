@@ -60,6 +60,7 @@
       "glob": "^15.0.20"
     },
     "@vercel/nft": {
+      "@mapbox/node-pre-gyp": "https://codeload.github.com/mapbox/node-pre-gyp/tar.gz/75b1a736847ca65c7d59d6ae16543a835eb20227",
       "glob": "^15.0.20"
     },
     "@typescript-eslint/typescript-estree": {
