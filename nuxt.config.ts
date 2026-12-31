@@ -22,6 +22,7 @@ export default defineNuxtConfig({
     firebase: {
       gen: 2,
       nodeVersion: '22',
+      serverFunctionName: process.env.FIREBASE_FUNCTION_NAME || 'server',
     },
   },
   runtimeConfig: {
