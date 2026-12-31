@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "NITRO_PRESET=firebase nuxt build",
-    "postbuild": "npm pkg set overrides.firebase-admin.@firebase/database-types=1.0.22 overrides.rimraf@5.glob=^14.0.9 overrides.uuid=^11.1.1 --prefix .output/server",
+    "postbuild": "npm pkg set overrides.firebase-admin.@firebase/database-types=1.0.22 overrides.rimraf@5.glob=^15.0.20 overrides.uuid=^11.1.1 --prefix .output/server",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
@@ -57,7 +57,10 @@
     "stylelint-config-html": "1.1.0",
     "stylelint-config-recommended": "13.0.0",
     "rimraf@5": {
-      "glob": "^14.0.9"
+      "glob": "^15.0.20"
+    },
+    "@vercel/nft": {
+      "glob": "^15.0.20"
     },
     "@typescript-eslint/typescript-estree": {
       "minimatch": "^11.0.8"
