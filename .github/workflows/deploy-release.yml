@@ -9,6 +9,10 @@ jobs:
     name: 🚀 Deploy to Firebase Main
     runs-on: ubuntu-latest
 
+    env:
+      HOSTING_TARGET: release
+      FIREBASE_FUNCTION_NAME: server
+
     permissions:
       contents: read
       id-token: write
@@ -34,21 +38,13 @@ jobs:
       - name: Build project
         run: npm run build
 
-      - name: Verify Firebase Functions runtime
-        run: |
-          if ! grep -R -q --include='*.mjs' "firebase-functions/v2/https" .output/server; then
-            echo "Firebase Functions v2 runtime was not generated"
-            exit 1
-          fi
-          if grep -R -q --include='*.mjs' "firebase-functions/v1" .output/server; then
-            echo "Firebase Functions v1 runtime was generated unexpectedly"
-            exit 1
-          fi
-
       - name: Install Firebase Functions dependencies
         run: |
           rm -rf .output/server/node_modules
           npm install --prefix .output/server --omit=dev --ignore-scripts
+
+      - name: Verify Firebase Functions and Hosting target
+        run: node .github/scripts/verify-functions.mjs
 
       # Google Cloud authentication
       - name: Authenticate to Google Cloud
@@ -63,4 +59,4 @@ jobs:
       # Deploy
       - name: Deploy to Firebase
         run: |
-          firebase deploy --only hosting:release,functions --project kaya-chi46-web
+          firebase deploy --only "hosting:$HOSTING_TARGET,functions:$FIREBASE_FUNCTION_NAME" --project kaya-chi46-web

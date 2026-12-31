@@ -1,7 +1,6 @@
 import { appendFileSync } from 'node:fs'
 import { parseEnv } from 'node:util'
 
-// Both Hosting targets deploy the same SSR function.
 const legacy = parseEnv(process.env.LEGACY_ENV || '')
 const id = (
   process.env.GA_ID ||
