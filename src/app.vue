@@ -12,18 +12,18 @@
         name="description"
         content="だらだら妹系バーチャルYouTuber 千城かや(CHISHIRO KAYA)を紹介するWebサイト。"
       />
-      <Meta name="og:url" content="https://kaya.chi46.com" />
-      <Meta name="og:type" content="website" />
-      <Meta name="og:site_name" content="千城かや Webサイト" />
+      <Meta property="og:url" content="https://kaya.chi46.com" />
+      <Meta property="og:type" content="website" />
+      <Meta property="og:site_name" content="千城かや Webサイト" />
       <Meta
-        name="og:title"
+        property="og:title"
         content="千城かや Webサイト - CHISHIRO KAYA Web site."
       />
       <Meta
-        name="og:description"
+        property="og:description"
         content="だらだら妹系バーチャルYouTuber 千城かや(CHISHIRO KAYA)を紹介するWebサイト。"
       />
-      <Meta name="og:image" content="https://kaya.chi46.com/img/ogp.png" />
+      <Meta property="og:image" content="https://kaya.chi46.com/img/ogp.png" />
       <Meta name="twitter:card" content="summary_large_image" />
       <Meta name="twitter:site" content="kaya_chi46" />
       <Meta name="twitter:image" content="https://kaya.chi46.com/img/ogp.png" />

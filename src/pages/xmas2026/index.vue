@@ -275,8 +275,31 @@ interface SongPosition {
 }
 
 definePageMeta({ layout: false })
+const title = '千城かや クリスマスアドベントカレンダー2026'
+const description =
+  'クリスマス2026アドベントカレンダー企画！12月01日から25日まで鍵盤打楽器演奏Shortsを毎日投稿！'
+const shareImage = 'https://kaya.chi46.com/img/ogp_xmas2026.png'
+const imageAlt =
+  '雪の結晶を背景に敬礼するサンタコスチュームを着た笑顔の千城かやと「Kaya Chishiro Presents Christmas 2026 Advent Calendar」のタイトル'
+
+useSeoMeta({
+  title,
+  description,
+  ogUrl: 'https://kaya.chi46.com/xmas2026/',
+  ogTitle: title,
+  ogDescription: description,
+  ogImage: shareImage,
+  ogImageType: 'image/png',
+  ogImageWidth: 1600,
+  ogImageHeight: 900,
+  ogImageAlt: imageAlt,
+  twitterTitle: title,
+  twitterDescription: description,
+  twitterImage: shareImage,
+  twitterImageAlt: imageAlt,
+})
+
 useHead({
-  title: 'Christmas 2026 Advent Calendar',
   link: [
     {
       rel: 'stylesheet',
